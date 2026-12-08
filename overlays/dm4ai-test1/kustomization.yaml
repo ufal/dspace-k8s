@@ -22,6 +22,11 @@ patches:
     target:
       kind: Deployment
       name: dspace-backend
+  # Solr 9+ moved ICU analysis into an opt-in module, needed by the "search" core's schema.xml
+  - path: solr-statefulset.yaml
+    target:
+      kind: StatefulSet
+      name: dspace-solr
   # PostgreSQL backup configuration - customize S3 endpoint and bucket
   - path: postgres-cnpg-backup-plugin-config.yaml
     target:
@@ -66,13 +71,18 @@ patches:
         path: /spec/storageClassName
         value: "csi-rbd-nrp-ssd-sc"
 
+configMapGenerator:
+  - name: local-config-map
+    behavior: merge
+    files:
+      - local.d/extra.cfg
 images:
   - name: dataquest/dspace
     newName: ufal/dspace
-    newTag: customer-dm4ai-test
+    newTag: dm4ai-v9
   - name: dataquest/dspace-solr
     newName: ufal/dspace-solr
-    newTag: customer-dm4ai-test
+    newTag: dm4ai-v9
   - name: dataquest/dspace-angular
     newName: ufal/dspace-angular
-    newTag: customer-dm4ai-test
+    newTag: dm4ai-v9
