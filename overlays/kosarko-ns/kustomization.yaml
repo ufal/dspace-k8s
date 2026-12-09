@@ -146,4 +146,4 @@ images:
     newTag: 8247eb97d905b4b11c19924f54144ffef952f372
   - name: dataquest/dspace-angular
     newName: ufal/dspace-angular
-    newTag: 2785cec4a490a822e20bf28d4416389a9c1fbd2c
+    newTag: bf1a898aa8473bc9a15cb7ad36b2f74c207c023b
