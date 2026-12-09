@@ -70,7 +70,6 @@ patches:
       - op: replace
         path: /spec/storageClassName
         value: "csi-rbd-nrp-ssd-sc"
-
 configMapGenerator:
   - name: local-config-map
     behavior: merge
@@ -86,3 +85,5 @@ images:
   - name: dataquest/dspace-angular
     newName: ufal/dspace-angular
     newTag: dm4ai-v9
+    ## last working version with empty-header (not dspace-angular 9.3 upstream header)
+    # digest: sha256:98ec6e2d10113ddbb2dc4345deb820affe70e27784f6cff2e86bd5d7666d0b6a

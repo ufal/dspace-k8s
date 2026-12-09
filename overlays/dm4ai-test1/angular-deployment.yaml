@@ -7,6 +7,13 @@ spec:
     spec:
       containers:
         - name: dspace-angular
+          # Override the image's default `pm2-runtime start dspace-ui.json`, which sets
+          # PM2 "instances": "max" (one SSR worker per CPU core on the HOST, ignoring this
+          # container's cpu limit). On NRP nodes with 100+ cores that spawns dozens of heavy
+          # Node/Angular SSR processes and OOMs the pod almost immediately. Pin a small,
+          # fixed worker count matching this deployment's cpu limit instead.
+          command: ["pm2-runtime"]
+          args: ["start", "dist/server/main.js", "--name", "dspace-ui", "-i", "2", "--json"]
           env:
             - name: DSPACE_REST_HOST
               value: "test.dm4ai.du.cesnet.cz"
